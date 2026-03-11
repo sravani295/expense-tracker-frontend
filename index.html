@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Modern Expense Analytics</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mesh-gradient"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i data-lucide="wallet"></i></div>
+                <span>SpendWise</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i data-lucide="arrow-up-right"></i> Transactions</a>
+                <a href="#" class="nav-item"><i data-lucide="pie-chart"></i> Analytics</a>
+                <a href="#" class="nav-item"><i data-lucide="settings"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt="Profile">
+                <div class="user-info">
+                    <p class="user-name">Alex Rivera</p>
+                    <p class="user-plan">Pro Member</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="greeting">
+                    <h1>Welcome back, Alex</h1>
+                    <p>Track your spending and save more efficiently.</p>
+                </div>
+                <button class="btn-primary" id="openModalBtn">
+                    <i data-lucide="plus"></i> New Expense
+                </button>
+            </header>
+
+            <!-- Stat Cards -->
+            <section class="stats-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Total Spent</span>
+                        <div class="stat-icon purple"><i data-lucide="banknote"></i></div>
+                    </div>
+                    <div class="stat-value" id="totalSpent">$0.00</div>
+                    <div class="stat-trend trend-down">
+                        <i data-lucide="trending-down"></i> -12.5% from last month
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Top Category</span>
+                        <div class="stat-icon blue"><i data-lucide="tag"></i></div>
+                    </div>
+                    <div class="stat-value" id="topCategory">---</div>
+                    <div class="stat-trend">Based on 30 day history</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Monthly Budget</span>
+                        <div class="stat-icon pink"><i data-lucide="target"></i></div>
+                    </div>
+                    <div class="stat-value" id="monthlyBudget">$5,000.00</div>
+                    <div class="budget-progress-container">
+                        <div class="progress-bar"><div id="budgetProgress" class="progress-fill" style="width: 0%"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualization & History -->
+            <section class="dashboard-grid">
+                <div class="chart-container glass-card">
+                    <h3>Spending Breakdown</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="transactions-container glass-card">
+                    <div class="card-header">
+                        <h3>Recent Transactions</h3>
+                        <button class="btn-text">View All</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionList">
+                                <!-- Dynamic Content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div class="modal-overlay" id="expenseModal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>Add New Expense</h2>
+                <button class="close-btn" id="closeModalBtn"><i data-lucide="x"></i></button>
+            </div>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="descInput" placeholder="e.g., Starbucks Coffee" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Amount ($)</label>
+                        <input type="number" id="amountInput" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="categoryInput" required>
+                            <option value="Food & Drink">Food & Drink</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Bills & Utilities">Bills & Utilities</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="dateInput" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
